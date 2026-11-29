@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VILLA SOLENNE — Maison Valen Private Estates</title>
+    <meta
+      name="description"
+      content="Explore Villa Solenne through an interactive 3D architectural walkthrough. Sculpted travertine, deep forest millwork, and cantilevered lakeside calm."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Top GPU-composited scroll progress bar (scaleX only) -->
+    <div class="progress-track" aria-hidden="true">
+      <div id="scroll-progress-bar" class="progress-fill"></div>
+    </div>
+
+    <!-- Fixed Editorial Real Estate Navigation Bar -->
+    <header class="site-nav" id="site-nav">
+      <div class="nav-brand">
+        <a href="#tour-exterior" class="brand-mark" data-room-target="0">
+          <span class="brand-monogram" aria-hidden="true">MV</span>
+          <span class="brand-wordmark">MAISON VALEN</span>
+        </a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <div class="nav-telemetry">
+          <span id="hud-room" class="mono-accent">01 / EXTERIOR</span>
+          <span id="hud-elevation" class="mono-muted">ARRIVAL COURT · +0.0 M</span>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="House Tour Chapters">
+        <a href="#tour-exterior" data-room-target="0">Exterior</a>
+        <a href="#tour-foyer" data-room-target="0.20">Foyer</a>
+        <a href="#tour-living" data-room-target="0.40">Living Salon</a>
+        <a href="#tour-kitchen" data-room-target="0.60">Kitchen</a>
+        <a href="#tour-master" data-room-target="0.80">Master Suite</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#tour-inquire" class="pill-btn pill-primary" data-room-target="1">
+          Schedule Viewing
+        </a>
+      </div>
+    </header>
+
+    <!-- Full-Viewport GPU-Promoted Interactive 3D Residence Canvas -->
+    <canvas
+      id="webgl-canvas"
+      aria-label="Interactive 3D architectural house tour of Villa Solenne"
+    ></canvas>
+
+    <!-- Scroll-Driven House Tour & Real Estate Landing Page -->
+    <main class="tour-flow">
+      <!-- 01 · EXTERIOR ARRIVAL HERO -->
+      <section id="tour-exterior" class="tour-section hero-section">
+        <div class="hero-card">
+          <div class="eyebrow-row">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span class="mono-accent">BELLAGIO RIDGE · LAKE COMO</span>
+          </div>
+
+          <h1 class="hero-title">
+            Villa <em>Solenne</em>
+          </h1>
+
+          <p class="hero-lead">
+            A sculpted travertine and heritage-timber estate set quietly into private cypress
+            terraces. Scroll forward to step through the bronze pivot portal and walk room by
+            room through the residence.
+          </p>
+
+          <dl class="hero-facts">
+            <div>
+              <dt class="mono-muted">OFFERING</dt>
+              <dd>€16,800,000</dd>
+            </div>
+            <div>
+              <dt class="mono-muted">INTERIOR</dt>
+              <dd>960 m²</dd>
+            </div>
+            <div>
+              <dt class="mono-muted">SUITES</dt>
+              <dd>5 Bed · 6 Bath</dd>
+            </div>
+          </dl>
+
+          <div class="hero-actions">
+            <button type="button" class="btn-editorial btn-forest" data-room-target="0.20">
+              Enter Residence
+              <span aria-hidden="true">↓</span>
+            </button>
+            <button type="button" class="btn-editorial btn-outline" data-room-target="1">
+              Private Inquiry
+            </button>
+          </div>
+
+          <div class="scroll-hint">
+            <span class="scroll-dot" aria-hidden="true"></span>
+            <span class="mono-muted">SCROLL TO WALK INSIDE THE RESIDENCE</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 · DOUBLE-HEIGHT FOYER GALLERY (Card Right, Stairs & Artwork on Left) -->
+      <section id="tour-foyer" class="tour-section room-section align-right">
+        <article class="room-card">
+          <div class="room-card-head">
+            <span class="mono-accent">02 / FOYER GALLERY</span>
+            <span class="mono-muted">5.2 M CEILING</span>
+          </div>
+          <h2 class="room-title">
+            Across the Water,<br />
+            Into <em>Quiet Stone</em>.
+          </h2>
+          <p class="room-copy">
+            Floating travertine pavers cross the entry reflecting basin to a 3.5-meter smoked
+            walnut and antique brass pivot door. Inside, cantilevered stone treads ascend along
+            a deep forest-green gallery wall beneath acoustic oak ceiling slats.
+          </p>
+          <div class="room-tags">
+            <span>Cantilevered Stairs</span>
+            <span>Acoustic Oak Soffit</span>
+            <span>Gallery Lighting</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- 03 · GRAND LIVING SALON (Card Right, Monolithic Fireplace & Sofa on Left) -->
+      <section id="tour-living" class="tour-section room-section align-right">
+        <article class="room-card">
+          <div class="room-card-head">
+            <span class="mono-accent">03 / GRAND LIVING SALON</span>
+            <span class="mono-muted">118 M² · DOUBLE HEIGHT</span>
+          </div>
+          <h2 class="room-title">
+            Monolithic Hearth &amp;<br />
+            <em>Panoramic</em> Light.
+          </h2>
+          <p class="room-copy">
+            Centered around a floor-to-ceiling vein-cut travertine hearth, the living salon pairs
+            deep forest velvet seating and warm oatmeal bouclé with a brushed antique brass halo
+            chandelier and uninterrupted low-iron glazing onto the cypress ridge.
+          </p>
+          <div class="room-tags">
+            <span>Linear Gas Hearth</span>
+            <span>Low-Iron Glazing</span>
+            <span>Brushed Brass Ring</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- 04 · CULINARY ATELIER & WINE WALL (Card Right, Forest Cabinetry & Island on Left) -->
+      <section id="tour-kitchen" class="tour-section room-section align-right">
+        <article class="room-card">
+          <div class="room-card-head">
+            <span class="mono-accent">04 / CULINARY ATELIER</span>
+            <span class="mono-muted">64 M² · WINE CONSERVATORY</span>
+          </div>
+          <h2 class="room-title">
+            Heritage Millwork &amp;<br />
+            <em>Carved</em> Travertine.
+          </h2>
+          <p class="room-copy">
+            Entered through a sculptural semicircular limestone arch, the atelier anchors around
+            a 3.5-meter waterfall travertine island, matte forest-green bespoke cabinetry with
+            unlacquered brass pulls, and a backlit 400-bottle timber wine conservatory.
+          </p>
+          <div class="room-tags">
+            <span>3.5 m Stone Island</span>
+            <span>400-Bottle Cellar</span>
+            <span>2700K Cove Wash</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- 05 · MASTER SANCTUARY & OCULUS SPA (Card Left, Oculus Soaking Tub on Right) -->
+      <section id="tour-master" class="tour-section room-section align-left">
+        <article class="room-card">
+          <div class="room-card-head">
+            <span class="mono-accent">05 / MASTER SANCTUARY</span>
+            <span class="mono-muted">88 M² · SKY OCULUS</span>
+          </div>
+          <h2 class="room-title">
+            Private Spa Beneath<br />
+            an Open <em>Oculus</em>.
+          </h2>
+          <p class="room-copy">
+            A fluted forest-green headboard anchors the serene walnut platform suite, opening
+            directly onto a monolithic carved travertine soaking tub framed beneath a circular
+            architectural skylight and walk-out infinity terrace.
+          </p>
+          <div class="room-tags">
+            <span>Circular Sky Oculus</span>
+            <span>Carved Stone Tub</span>
+            <span>Direct Pool Access</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- 06 · REAL ESTATE LANDING FINALE & PRIVATE CONTACT FORM -->
+      <section id="tour-inquire" class="tour-section inquire-section">
+        <div class="terrace-view-spacer" aria-hidden="true"></div>
+
+        <div class="contact-shell">
+          <!-- Left Column: Deep Forest Green Property Specifications & Advisor Desk -->
+          <aside class="property-panel">
+            <div class="property-panel-top">
+              <span class="mono-brass">06 / PRIVATE ACQUISITION</span>
+              <h2 class="panel-title">Villa Solenne</h2>
+              <p class="panel-location">Via delle Terrazze 14 · Bellagio, Lake Como</p>
+              <div class="panel-price">€16,800,000</div>
+            </div>
+
+            <dl class="property-specs-list">
+              <div>
+                <dt>Interior Living Area</dt>
+                <dd>960 m²</dd>
+              </div>
+              <div>
+                <dt>Private Land &amp; Terraces</dt>
+                <dd>4,200 m²</dd>
+              </div>
+              <div>
+                <dt>Bedrooms / Bathrooms</dt>
+                <dd>5 Suites / 6 Baths</dd>
+              </div>
+              <div>
+                <dt>Infinity Mirror Pool</dt>
+                <dd>24 m Heated Saltwater</dd>
+              </div>
+              <div>
+                <dt>Wine Conservatory</dt>
+                <dd>400 Bottles · Climate</dd>
+              </div>
+              <div>
+                <dt>Availability</dt>
+                <dd>Immediate Handover</dd>
+              </div>
+            </dl>
+
+            <div class="advisor-card">
+              <span class="mono-brass">PRIVATE CLIENT ADVISOR</span>
+              <strong>Elena Marchetti · Senior Partner</strong>
+              <p>Geneva &amp; Milan Private Office</p>
+              <div class="advisor-links">
+                <a href="tel:+41225180940">+41 22 518 09 40</a>
+                <span aria-hidden="true">·</span>
+                <a href="mailto:private@maisonvalen.com">private@maisonvalen.com</a>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Right Column: Warm Alabaster Real Estate Contact & Viewing Form -->
+          <div class="form-panel">
+            <div class="form-header">
+              <span class="mono-accent">ARRANGE A PRIVATE VIEWING</span>
+              <h3 class="form-title">Connect With Our Advisory Desk</h3>
+              <p class="form-subtitle">
+                Complete the confidential inquiry below to receive the full architectural floor
+                plans, geotechnical dossier, or schedule a private on-site or virtual walkthrough.
+              </p>
+            </div>
+
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="form-row-two">
+                <div class="field-group">
+                  <label for="lead-name">Full Name *</label>
+                  <input
+                    id="lead-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Alexander Sterling"
+                    autocomplete="name"
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="lead-email">Email Address *</label>
+                  <input
+                    id="lead-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="alexander@sterlingoffice.ch"
+                    autocomplete="email"
+                  />
+                </div>
+              </div>
+
+              <div class="form-row-two">
+                <div class="field-group">
+                  <label for="lead-phone">Phone / WhatsApp</label>
+                  <input
+                    id="lead-phone"
+                    name="phone"
+                    type="tel"
+                    placeholder="+41 79 000 00 00"
+                    autocomplete="tel"
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="lead-type">Preferred Experience</label>
+                  <select id="lead-type" name="viewingType">
+                    <option value="Private In-Person Viewing">Private In-Person Viewing</option>
+                    <option value="Live Architect Virtual Tour">Live Architect Virtual Tour</option>
+                    <option value="Request Floor Plans & Dossier">Request Floor Plans &amp; Dossier</option>
+                    <option value="Helicopter Transfer & Viewing">Helicopter Transfer &amp; Viewing</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="lead-message">Preferred Dates or Notes</label>
+                <textarea
+                  id="lead-message"
+                  name="message"
+                  rows="3"
+                  placeholder="Share preferred viewing dates, family office representation, or specific architectural questions..."
+                ></textarea>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn-editorial btn-forest btn-submit">
+                  Request Private Viewing
+                  <span aria-hidden="true">→</span>
+                </button>
+                <span class="form-privacy">
+                  Strictly confidential · Direct principal response within 4 hours
+                </span>
+              </div>
+
+              <p
+                id="contact-status"
+                class="contact-status"
+                role="status"
+                aria-live="polite"
+              ></p>
+            </form>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <div class="footer-brand">
+            <span class="brand-wordmark">MAISON VALEN</span>
+            <span class="mono-muted">GENEVA · MILAN · LAKE COMO</span>
+          </div>
+          <div class="footer-meta mono-muted">
+            <span>VILLA SOLENNE PRIVATE LISTING</span>
+            <span>·</span>
+            <span>© 2026 MAISON VALEN ESTATES</span>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <!-- Bottom Floating Architectural Room-Tour Compass Bar -->
+    <nav class="room-compass" aria-label="Jump to room in house tour">
+      <span class="compass-label mono-muted">TOUR</span>
+      <div id="room-compass-buttons" class="compass-buttons">
+        <!-- Populated from TOUR_ROOMS -->
+      </div>
+    </nav>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
